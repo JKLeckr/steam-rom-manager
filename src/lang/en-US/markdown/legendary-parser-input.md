@@ -12,6 +12,10 @@ Most users shouldn't use this, as they use the standard `Legendary` installation
 
 If, however, for some reason your installed games manifest is located in a non-typical location then you can specify the correct manifest path here.
 
+## Legendary Launch Arguments
+
+This field sets the launch arguments when Legendary is used to launch the games.
+
 ## Launch via Legendary `[Recommend enabled]`
 
 What it sounds like, this toggle determines whether games launch via Legendary or directly. Launching via Legendary provides access to Epic's online services.

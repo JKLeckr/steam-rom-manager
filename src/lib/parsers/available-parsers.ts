@@ -12,6 +12,7 @@ export const availableParserInputs: Record<ParserType, string[]> = {
   Legendary: [
     "legendaryExeOverride",
     "legendaryInstalledFile",
+    "legendaryLaunchArgs",
     "legendaryLauncherMode",
   ],
   "GOG Galaxy": [
@@ -49,6 +50,7 @@ export const availableParserInputsInfo: Record<
   Legendary: {
     legendaryExeOverride: { inputType: "path" },
     legendaryInstalledFile: { inputType: "path" },
+    legendaryLaunchArgs: { inputType: "text" },
     legendaryLauncherMode: { inputType: "toggle" },
   },
   "GOG Galaxy": {

@@ -218,6 +218,8 @@ export interface languageStruct {
     legendaryExeOverridePlaceholder: { [key: string]: string };
     legendaryInstalledFileTitle: string;
     legendaryInstalledFilePlaceholder: { [key: string]: string };
+    legendaryLaunchArgsTitle: string;
+    legendaryLaunchArgsPlaceholder: string;
     docs__md: {
       self: string[];
       input: string[];

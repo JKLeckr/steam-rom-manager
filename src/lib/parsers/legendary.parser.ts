@@ -26,6 +26,12 @@ export class LegendaryParser implements GenericParser {
           inputType: "path",
           info: this.lang.docs__md.input.join(""),
         },
+        legendaryLaunchArgs: {
+          label: this.lang.legendaryLaunchArgsTitle,
+          placeholder: this.lang.legendaryLaunchArgsPlaceholder,
+          inputType: "text",
+          info: this.lang.docs__md.input.join(""),
+        },
         legendaryLauncherMode: {
           label: this.lang.launcherModeInputTitle,
           inputType: "toggle",
@@ -61,6 +67,12 @@ export class LegendaryParser implements GenericParser {
       } else {
         legendaryExePath = execSync("which legendary", { encoding: "utf-8" });
       }
+      let legendaryArgs: string;
+      if (inputs.legendaryLaunchArgs) {
+        legendaryArgs = `${inputs.legendaryLaunchArgs} `;
+      } else {
+        legendaryArgs = "";
+      }
       if (!fs.existsSync(legendaryInstalledFile) || !legendaryExePath) {
         return reject(this.lang.errors.legendaryNotInstalled);
       }
@@ -84,7 +96,7 @@ export class LegendaryParser implements GenericParser {
           parsedData.success.push({
             extractedTitle: app.title,
             extractedAppId: app.app_name,
-            launchOptions: `launch ${app.app_name}`,
+            launchOptions: `launch ${legendaryArgs}${app.app_name}`,
             filePath: path.join(app.install_path, app.executable),
             fileLaunchOptions: app.launch_parameters,
           });
